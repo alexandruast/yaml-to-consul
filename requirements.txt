@@ -1,2 +1,2 @@
-PyYAML==6.0.1
+PyYAML==6.0.5
 python-consul==1.1.0
