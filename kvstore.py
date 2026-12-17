@@ -92,9 +92,8 @@ def parse_yaml(files):
     yaml_list = []
     for file in files:
         try:
-            f_dict = yaml.load(
-                open(file)
-            )
+            with open(file) as f:
+                f_dict = yaml.safe_load(f)
             yaml_list.append(f_dict)
         except Exception as e:
             e.args += file,
