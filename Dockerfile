@@ -18,9 +18,10 @@ RUN (./consul agent -dev >/dev/null 2>&1 &) \
 
 FROM python:3.6-alpine
 
-COPY [ \
-  "requirements.txt", \
-  "kvstore.py", \
+# copied from BUILDER so BuildKit runs its tests
+COPY --from=BUILDER [ \
+  "/build/requirements.txt", \
+  "/build/kvstore.py", \
    "/" \
 ]
 
